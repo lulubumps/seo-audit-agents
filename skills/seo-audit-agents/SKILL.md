@@ -5,7 +5,7 @@ description: Audita SEO técnico y on-page con seis perfiles especializados: ras
 
 # SEO Audit Agents
 
-Skill portable para coordinar auditorías SEO basadas en evidencia. Funciona con un agente o con subagentes cuando el entorno lo permita.
+Skill portable para coordinar auditorías SEO basadas en evidencia. Funciona con un agente o con seis subagentes nativos cuando el entorno lo permita.
 
 ## Objetivo y límites
 
@@ -21,10 +21,24 @@ Skill portable para coordinar auditorías SEO basadas en evidencia. Funciona con
 ## Modos
 
 1. **Básico**: rastreo y metadatos en paralelo.
-2. **Completo**: activar los seis perfiles según disponibilidad y reutilizar el inventario de URLs.
-3. **Focalizado**: ejecutar solo perfiles pertinentes a la consulta.
+2. **Completo**: delegar los seis perfiles disponibles en paralelo, reutilizando el inventario de URLs y evitando solicitudes redundantes.
+3. **Focalizado**: activar solo los perfiles pertinentes a la consulta.
+4. **Sin subagentes**: ejecutar los perfiles secuencialmente con los mismos criterios de evidencia.
 
-Sin subagentes, ejecutar perfiles secuencialmente con los mismos criterios de evidencia.
+## Agentes nativos
+
+Cuando la plataforma disponga de subagentes, delega explícitamente en los perfiles instalados. Usa estos identificadores:
+
+| Perfil | Claude Code / Cursor / Gemini CLI / OpenCode | Codex |
+| --- | --- | --- |
+| Rastreo | `seo-rastreo` | `seo_rastreo` |
+| Google | `seo-google` | `seo_google` |
+| Metadatos | `seo-metadatos` | `seo_metadatos` |
+| Renderizado | `seo-renderizado` | `seo_renderizado` |
+| Rendimiento | `seo-rendimiento` | `seo_rendimiento` |
+| Datos estructurados | `seo-datos-estructurados` | `seo_datos_estructurados` |
+
+Pide a cada subagente un análisis limitado a su especialidad y una respuesta con evidencia, URLs, fecha, cobertura, estado y limitaciones. Comparte el inventario de URLs para reducir trabajo repetido. El agente principal es responsable de reconciliar resultados, eliminar duplicados, resolver contradicciones y producir el informe final. No declares que se ejecutó un subagente si la plataforma no lo lanzó realmente.
 
 ## Perfiles especializados
 
@@ -89,4 +103,4 @@ Incluir fecha, dominio, idioma/país, alcance, herramientas, resumen ejecutivo, 
 
 ## Ejemplo
 
-"Audita https://example.com en modo completo. Prioriza páginas de conversión en español para Chile. Ejecuta rastreo y metadatos en paralelo; usa el inventario para seleccionar muestras de renderizado, rendimiento y datos estructurados. Revisa Search Console solo con acceso autorizado de lectura. Entrega evidencia por URL, prioridades, limitaciones y plan de corrección. No modifiques el sitio."
+"Audita https://example.com en modo completo. Prioriza páginas de conversión en español para Chile. Delega rastreo y metadatos en paralelo; comparte el inventario con los perfiles de renderizado, rendimiento y datos estructurados. Revisa Search Console solo con acceso autorizado de lectura. Entrega evidencia por URL, prioridades, limitaciones y plan de corrección. No modifiques el sitio."
