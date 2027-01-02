@@ -80,7 +80,7 @@ install_target() {
 }
 
 case "$TARGET" in
-  codex|claude|cursor|gemini|opencode) install_target "$TARGET" ;;
+  codex|antigravity|claude|cursor|gemini|opencode) install_target "$TARGET" ;;
   all)
     for target in codex antigravity claude cursor gemini opencode; do install_target "$target"; done
     ;;
