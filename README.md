@@ -1,7 +1,6 @@
 # SEO Audit Agents
 
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-6f42c1)](https://agentskills.io/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Skill portable para auditorías SEO técnicas y on-page. Incluye seis perfiles especializados y se instala en distintos asistentes compatibles con Agent Skills.
 
@@ -83,4 +82,4 @@ Los seis agentes TOML de `.codex/agents/` siguen disponibles. Puedes abrir el re
 
 ## Licencia
 
-MIT. Consulta [LICENSE](LICENSE).
+La licencia del repositorio se mantiene sin cambios.
