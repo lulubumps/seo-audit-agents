@@ -1,5 +1,5 @@
 param(
- [ValidateSet("codex","claude","cursor","gemini","opencode","all")][string]$Target="all",
+ [ValidateSet("codex","antigravity","claude","cursor","gemini","opencode","all")][string]$Target="all",
  [ValidateSet("project","user")][string]$Scope="project",
  [string]$ProjectRoot=(Get-Location).Path
 )
@@ -15,6 +15,7 @@ $SkillMap=@{
  cursor=".cursor/skills/seo-audit-agents"
  gemini=".gemini/skills/seo-audit-agents"
  opencode=".opencode/skills/seo-audit-agents"
+ antigravity=".agents/skills/seo-audit-agents"
 }
 $AgentMap=@{
  codex=".codex/agents"
@@ -22,8 +23,9 @@ $AgentMap=@{
  cursor=".cursor/agents"
  gemini=".gemini/agents"
  opencode=$(if ($Scope -eq "user") { ".config/opencode/agents" } else { ".opencode/agents" })
+ antigravity=$(if ($Scope -eq "user") { ".gemini/config/agents" } else { ".agents/agents" })
 }
-$Names=if ($Target -eq "all") { @("codex","claude","cursor","gemini","opencode") } else { @($Target) }
+$Names=if ($Target -eq "all") { @("codex","antigravity","claude","cursor","gemini","opencode") } else { @($Target) }
 
 foreach ($Name in $Names) {
  $SkillDestination=Join-Path $Base $SkillMap[$Name]
