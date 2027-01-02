@@ -25,8 +25,7 @@ cd seo-audit-agents
 **macOS / Linux**
 
 ```bash
-chmod +x install.sh
-./install.sh all project
+bash ./install.sh all project
 ```
 
 **Windows PowerShell**
