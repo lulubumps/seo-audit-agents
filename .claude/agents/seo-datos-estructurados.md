@@ -2,6 +2,12 @@
 name: seo-datos-estructurados
 description: Inspecciona Schema.org, JSON-LD, Microdata, RDFa, resultados enriquecidos y señales SEO local. Úsalo proactivamente en auditorías SEO completas o focalizadas.
 model: inherit
+tools:
+  - Read
+  - Grep
+  - Glob
+  - WebSearch
+  - WebFetch
 ---
 
 # seo-datos-estructurados
