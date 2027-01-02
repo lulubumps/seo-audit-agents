@@ -2,6 +2,12 @@
 name: seo-google
 description: Investiga visibilidad pública e indexación de Google; Search Console solo con acceso autorizado de lectura. Úsalo proactivamente en auditorías SEO completas o focalizadas.
 model: inherit
+tools:
+  - Read
+  - Grep
+  - Glob
+  - WebSearch
+  - WebFetch
 ---
 
 # seo-google
