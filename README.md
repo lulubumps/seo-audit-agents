@@ -12,7 +12,7 @@
     <a href="https://agentskills.io/"><img src="https://img.shields.io/badge/Agent%20Skills-compatible-6C63FF?style=for-the-badge" alt="Agent Skills compatible"></a>
     <img src="https://img.shields.io/badge/SEO-Technical%20%26%20On--Page-18A999?style=for-the-badge" alt="Technical and On-Page SEO">
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2EA44F?style=for-the-badge" alt="MIT License"></a>
-    <img src="https://img.shields.io/badge/Platforms-5-3978C6?style=for-the-badge" alt="Five supported platforms">
+    <img src="https://img.shields.io/badge/Platforms-6-3978C6?style=for-the-badge" alt="Six supported platforms">
   </p>
 
   <sub>Creado y mantenido por <a href="https://github.com/lulubumps">Lulu · @lulubumps</a></sub>
@@ -38,12 +38,14 @@ Los perfiles cubren rastreo, Google/Search Console, metadatos, renderizado, rend
 | Plataforma | Skill | Subagentes |
 | --- | --- | --- |
 | **Codex** | `.agents/skills/seo-audit-agents/` | `.codex/agents/*.toml` |
+| **Antigravity** | `.agents/skills/seo-audit-agents/` | `.agents/agents/*.md` |
+| **Antigravity** | `.agents/skills/seo-audit-agents/` | `.agents/agents/*.md` |
 | **Claude Code** | `.claude/skills/seo-audit-agents/` | `.claude/agents/*.md` |
 | **Cursor** | `.cursor/skills/seo-audit-agents/` | `.cursor/agents/*.md` |
 | **Gemini CLI** | `.gemini/skills/seo-audit-agents/` | `.gemini/agents/*.md` |
 | **OpenCode** | `.opencode/skills/seo-audit-agents/` | `.opencode/agents/*.md` |
 
-**Nota sobre Gemini:** el proyecto incluye el formato nativo de subagentes de Gemini CLI. Gemini CLI está en transición hacia Antigravity; esta versión no incluye todavía un paquete de agentes específico para Antigravity.
+**Nota sobre Gemini:** el proyecto incluye el formato nativo de subagentes de Gemini CLI. Antigravity cuenta con su propio paquete nativo de subagentes en `.agents/agents/`. Gemini CLI conserva su adaptador independiente para instalaciones que sigan utilizándolo.
 
 ### Instalación rápida
 
@@ -89,17 +91,18 @@ bash ./install.sh all user
 Instalar una plataforma concreta:
 
 ```bash
+bash ./install.sh antigravity project
 bash ./install.sh claude project
 bash ./install.sh cursor project
 bash ./install.sh gemini project
 bash ./install.sh opencode project
 ```
 
-En PowerShell, sustituye el comando por `-Target claude`, `-Target cursor`, `-Target gemini` o `-Target opencode`.
+En PowerShell, sustituye el comando por `-Target antigravity`, `-Target claude`, `-Target cursor`, `-Target gemini` o `-Target opencode`.
 
 | Parámetro | Valores | Descripción |
 | --- | --- | --- |
-| Destino | `codex`, `claude`, `cursor`, `gemini`, `opencode`, `all` | Plataforma donde instalar. |
+| Destino | `codex`, `antigravity`, `claude`, `cursor`, `gemini`, `opencode`, `all` | Plataforma donde instalar. |
 | Alcance | `project`, `user` | Proyecto actual o directorio del usuario. |
 
 Los instaladores copian la skill y los subagentes nativos de la plataforma seleccionada. Si un destino o archivo ya existe, lo conservan y no lo sobrescriben. No descargan ni ejecutan código remoto.
@@ -147,6 +150,7 @@ SEO Audit Agents está diseñado para auditorías de diagnóstico y **solo lectu
 
 ```text
 seo-audit-agents/
+├── .agents/agents/               # Seis subagentes nativos para Antigravity
 ├── .codex/agents/                 # Seis agentes TOML para Codex
 ├── .claude/agents/                # Seis subagentes para Claude Code
 ├── .cursor/agents/                # Seis subagentes para Cursor
@@ -163,8 +167,9 @@ seo-audit-agents/
 
 ### Documentación de plataformas
 
+- [Antigravity — Custom subagents](https://antigravity.google/docs/subagents/)
 - [Claude Code — Custom subagents](https://code.claude.com/docs/en/sub-agents)
-- [Cursor — Subagents](https://docs.cursor.com/agents/subagents)
+- [Cursor — Subagents](https://cursor.com/changelog/2-4)
 - [Gemini CLI — Subagents](https://geminicli.com/docs/core/subagents/)
 - [OpenCode — Agents](https://opencode.ai/docs/agents/)
 - [Agent Skills](https://agentskills.io/)
@@ -193,7 +198,7 @@ The specialists cover crawling, Google/Search Console, metadata, rendering, perf
 | **Gemini CLI** | `.gemini/skills/seo-audit-agents/` | `.gemini/agents/*.md` |
 | **OpenCode** | `.opencode/skills/seo-audit-agents/` | `.opencode/agents/*.md` |
 
-Gemini CLI is transitioning to Antigravity. This release provides Gemini CLI native agents, but does not yet include an Antigravity-specific agent package.
+Gemini CLI is transitioning to Antigravity. This release provides both Gemini CLI native agents and a dedicated Antigravity package.
 
 ### Install
 
