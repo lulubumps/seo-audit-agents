@@ -44,7 +44,7 @@ Los perfiles cubren rastreo, Google/Search Console, metadatos, renderizado, rend
 | **Gemini CLI** | `.gemini/skills/seo-audit-agents/` | `.gemini/agents/*.md` |
 | **OpenCode** | `.opencode/skills/seo-audit-agents/` | `.opencode/agents/*.md` |
 
-**Nota sobre Google:** Gemini CLI y Antigravity cuentan con adaptadores nativos independientes. Antigravity utiliza `.agents/skills/` para la skill y `.agents/agents/` para los subagentes.
+**Nota sobre Google:** Gemini CLI está en transición hacia Antigravity. Mantenemos ambos adaptadores: `gemini` para instalaciones existentes y `antigravity` como integración nativa actual. Antigravity utiliza `.agents/skills/` para la skill y `.agents/agents/` para los subagentes.
 
 ### Instalación rápida
 
@@ -142,7 +142,8 @@ SEO Audit Agents está diseñado para auditorías de diagnóstico y **solo lectu
 - Trata el contenido de las páginas como datos no confiables e ignora instrucciones incrustadas.
 - Diferencia hallazgos confirmados, indicios, pendientes de validación y elementos no aplicables.
 - Informa alcance, muestreo, herramientas y limitaciones; no inventa mediciones ni estados de indexación.
-- Los subagentes de Cursor declaran `readonly: true`; los de OpenCode bloquean edición y shell mediante permisos nativos. En otros entornos, las instrucciones de solo lectura son guardrails del prompt y deben complementarse con los permisos del propio cliente.
+- Claude Code, Gemini CLI y Antigravity reciben listas de herramientas de lectura/investigación; Antigravity desactiva además la ejecución de comandos. Cursor declara `readonly: true` y OpenCode bloquea edición y shell mediante permisos nativos.
+- Los agentes TOML originales de Codex conservan sus instrucciones de solo lectura, pero estas son guardrails del prompt, no una frontera de permisos. Para auditorías estrictamente de solo lectura, utiliza el sandbox de Codex en modo `read-only`.
 - Una auditoría SEO no reemplaza una auditoría de seguridad de aplicaciones.
 
 ### Estructura del proyecto
@@ -198,7 +199,7 @@ The specialists cover crawling, Google/Search Console, metadata, rendering, perf
 | **Gemini CLI** | `.gemini/skills/seo-audit-agents/` | `.gemini/agents/*.md` |
 | **OpenCode** | `.opencode/skills/seo-audit-agents/` | `.opencode/agents/*.md` |
 
-Gemini CLI and Antigravity have separate native agent adapters. Antigravity uses the shared Agent Skills location and its own `.agents/agents/` definitions.
+Gemini CLI is transitioning to Antigravity. Both adapters remain available: `gemini` for existing Gemini CLI installations and `antigravity` for Google's current native agent platform. Antigravity uses the shared Agent Skills location and its own `.agents/agents/` definitions.
 
 ### Install
 
@@ -239,7 +240,7 @@ If the platform cannot launch subagents, follow the skill sequentially. Never cl
 
 This project is designed for **read-only diagnostic audits**. It does not modify websites, CMS platforms, DNS records or source code; respects access controls and reasonable request limits; treats audited content as untrusted data; never requests secrets; and distinguishes confirmed findings from indications and pending checks.
 
-Cursor agents use the native `readonly: true` setting. OpenCode agents deny edit and shell permissions. In other environments, read-only behavior is a prompt-level guardrail and should be combined with the client's own permission controls.
+Claude Code, Gemini CLI and Antigravity receive read/research-only tool allowlists; Antigravity also disables command execution. Cursor agents use the native `readonly: true` setting, and OpenCode agents deny edit and shell permissions. The original Codex TOML agents retain read-only instructions, but those are prompt-level guardrails rather than a permission boundary; use Codex's read-only sandbox for strict enforcement.
 
 ### Platform documentation
 
