@@ -21,7 +21,7 @@ $AgentMap=@{
  claude=".claude/agents"
  cursor=".cursor/agents"
  gemini=".gemini/agents"
- opencode=if ($Scope -eq "user") { ".config/opencode/agents" } else { ".opencode/agents" }
+ opencode=$(if ($Scope -eq "user") { ".config/opencode/agents" } else { ".opencode/agents" })
 }
 $Names=if ($Target -eq "all") { @("codex","claude","cursor","gemini","opencode") } else { @($Target) }
 
