@@ -29,7 +29,7 @@ Skill portable para coordinar auditorías SEO basadas en evidencia. Funciona con
 
 Cuando la plataforma disponga de subagentes, delega explícitamente en los perfiles instalados. Usa estos identificadores:
 
-| Perfil | Claude Code / Cursor / Gemini CLI / OpenCode | Codex |
+| Perfil | Antigravity / Claude Code / Cursor / Gemini CLI / OpenCode | Codex |
 | --- | --- | --- |
 | Rastreo | `seo-rastreo` | `seo_rastreo` |
 | Google | `seo-google` | `seo_google` |
