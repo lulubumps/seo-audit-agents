@@ -2,6 +2,12 @@
 name: seo-rastreo
 description: Audita rastreo, robots.txt, sitemaps, estados HTTP, redirecciones y directivas de indexación. Úsalo proactivamente en auditorías SEO completas o focalizadas.
 model: inherit
+tools:
+  - Read
+  - Grep
+  - Glob
+  - WebSearch
+  - WebFetch
 ---
 
 # seo-rastreo
