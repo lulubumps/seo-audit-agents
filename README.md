@@ -4,9 +4,9 @@
 
   # SEO Audit Agents
 
-  **Auditorías SEO técnicas y on-page, potenciadas por agentes especializados.**
+  **Auditorías SEO técnicas y on-page, potenciadas por seis agentes especializados.**
 
-  Una skill portable para analizar rastreo, indexación, contenido, renderizado, rendimiento y datos estructurados desde distintos asistentes de IA.
+  Una skill portable con subagentes nativos para distintos asistentes de IA.
 
   <p>
     <a href="https://agentskills.io/"><img src="https://img.shields.io/badge/Agent%20Skills-compatible-6C63FF?style=for-the-badge" alt="Agent Skills compatible"></a>
@@ -29,23 +29,35 @@
 
 ### ¿Qué es SEO Audit Agents?
 
-SEO Audit Agents reúne seis perfiles especializados en una única **Agent Skill** reutilizable. Permite ejecutar auditorías SEO con distintos asistentes compatibles, coordinar tareas en paralelo y entregar hallazgos respaldados por evidencia.
+SEO Audit Agents reúne una metodología SEO portable y seis subagentes especializados. El núcleo común vive en una única `SKILL.md`; cada plataforma recibe archivos nativos para que su agente principal pueda delegar tareas cuando admita subagentes.
 
-El repositorio conserva además los seis agentes TOML originales para mantener la compatibilidad con el flujo de Codex existente.
+Los perfiles cubren rastreo, Google/Search Console, metadatos, renderizado, rendimiento y datos estructurados. Los agentes nativos no son simples copias de la skill: cada uno tiene su propio prompt y formato de configuración.
+
+### Plataformas y formatos nativos
+
+| Plataforma | Skill | Subagentes |
+| --- | --- | --- |
+| **Codex** | `.agents/skills/seo-audit-agents/` | `.codex/agents/*.toml` |
+| **Claude Code** | `.claude/skills/seo-audit-agents/` | `.claude/agents/*.md` |
+| **Cursor** | `.cursor/skills/seo-audit-agents/` | `.cursor/agents/*.md` |
+| **Gemini CLI** | `.gemini/skills/seo-audit-agents/` | `.gemini/agents/*.md` |
+| **OpenCode** | `.opencode/skills/seo-audit-agents/` | `.opencode/agents/*.md` |
+
+**Nota sobre Gemini:** el proyecto incluye el formato nativo de subagentes de Gemini CLI. Gemini CLI está en transición hacia Antigravity; esta versión no incluye todavía un paquete de agentes específico para Antigravity.
 
 ### Instalación rápida
 
-La forma más sencilla es utilizar el instalador de Agent Skills:
+Puedes instalar la skill mediante el CLI de Agent Skills:
 
 ```bash
 npx skills add lulubumps/seo-audit-agents --skill seo-audit-agents
 ```
 
-Sigue las indicaciones del CLI para seleccionar el entorno y el alcance de instalación.
+Esta vía instala la skill compatible. Para obtener también los seis subagentes nativos y sus ubicaciones específicas, utiliza los instaladores de este repositorio.
 
-### Instalación desde el repositorio
+### Instalación completa
 
-Clona el proyecto:
+Clona el repositorio:
 
 ```bash
 git clone https://github.com/lulubumps/seo-audit-agents.git
@@ -64,54 +76,59 @@ bash ./install.sh all project
 .\install.ps1 -Target all -Scope project
 ```
 
-Parámetros disponibles:
+Instalar en el directorio del usuario:
+
+```bash
+bash ./install.sh all user
+```
+
+```powershell
+.\install.ps1 -Target all -Scope user
+```
+
+Instalar una plataforma concreta:
+
+```bash
+bash ./install.sh claude project
+bash ./install.sh cursor project
+bash ./install.sh gemini project
+bash ./install.sh opencode project
+```
+
+En PowerShell, sustituye el comando por `-Target claude`, `-Target cursor`, `-Target gemini` o `-Target opencode`.
 
 | Parámetro | Valores | Descripción |
 | --- | --- | --- |
-| Destino | `codex`, `claude`, `cursor`, `gemini`, `opencode`, `all` | Herramienta donde instalar. |
+| Destino | `codex`, `claude`, `cursor`, `gemini`, `opencode`, `all` | Plataforma donde instalar. |
 | Alcance | `project`, `user` | Proyecto actual o directorio del usuario. |
 
-Ejemplo: para instalar solo en Cursor a nivel de usuario, utiliza `cursor user` en Bash o `-Target cursor -Scope user` en PowerShell.
+Los instaladores copian la skill y los subagentes nativos de la plataforma seleccionada. Si un destino o archivo ya existe, lo conservan y no lo sobrescriben. No descargan ni ejecutan código remoto.
 
-Los instaladores copian los archivos locales de la skill, no descargan ni ejecutan código remoto y evitan sobrescribir una instalación existente.
-
-### Compatibilidad
-
-| Entorno | Ruta de instalación en proyecto |
-| --- | --- |
-| **Codex / Agent Skills** | `.agents/skills/seo-audit-agents/` |
-| **Claude Code** | `.claude/skills/seo-audit-agents/` |
-| **Cursor** | `.cursor/skills/seo-audit-agents/` |
-| **Gemini CLI** | `.gemini/skills/seo-audit-agents/` |
-| **OpenCode** | `.opencode/skills/seo-audit-agents/` |
-
-La detección de skills puede variar según la versión y configuración de cada herramienta. Consulta su documentación si no aparece automáticamente.
-
-### Los seis agentes
+### Los seis especialistas
 
 | Agente | Especialidad |
 | --- | --- |
-| [seo_rastreo](.codex/agents/seo_rastreo.toml) | Rastreo, robots.txt, sitemaps, estados HTTP y directivas de indexación. |
-| [seo_google](.codex/agents/seo_google.toml) | Resultados públicos, señales de indexación y Google Search Console con acceso autorizado. |
-| [seo_metadatos](.codex/agents/seo_metadatos.toml) | Inventario de URLs, contenido, títulos, descripciones y enlaces internos. |
-| [seo_renderizado](.codex/agents/seo_renderizado.toml) | HTML inicial, DOM renderizado, JavaScript y hreflang. |
-| [seo_rendimiento](.codex/agents/seo_rendimiento.toml) | PageSpeed Insights, Lighthouse y Core Web Vitals. |
-| [seo_datos_estructurados](.codex/agents/seo_datos_estructurados.toml) | Schema.org, resultados enriquecidos y SEO local. |
+| **seo-rastreo** | Rastreo, robots.txt, sitemaps, estados HTTP, redirecciones e indexación. |
+| **seo-google** | Resultados públicos, señales de indexación y Search Console con acceso autorizado. |
+| **seo-metadatos** | Inventario de URLs, titles, descriptions, encabezados y enlaces internos. |
+| **seo-renderizado** | HTML inicial, DOM renderizado, JavaScript y hreflang. |
+| **seo-rendimiento** | PageSpeed Insights, Lighthouse y Core Web Vitals. |
+| **seo-datos-estructurados** | Schema.org, resultados enriquecidos y SEO local. |
 
-La skill unificada se encuentra en [skills/seo-audit-agents/SKILL.md](skills/seo-audit-agents/SKILL.md).
+### Cómo usarlo
 
-### Ejemplo de uso
+Después de instalar, inicia una auditoría desde el agente principal:
 
-Una vez instalada, puedes pedir algo como:
+> Audita https://example.com en modo completo. Delega rastreo y metadatos en paralelo; comparte el inventario de URLs con los perfiles de renderizado, rendimiento y datos estructurados. Revisa Search Console solo si hay acceso autorizado de lectura. Consolida los hallazgos con evidencia por URL, prioridades, limitaciones y un plan de corrección. No modifiques el sitio.
 
-> Audita https://example.com en modo completo. Ejecuta rastreo y metadatos en paralelo; selecciona páginas representativas para revisar renderizado, rendimiento y datos estructurados. Revisa Search Console solo si hay acceso autorizado de lectura. Entrega evidencia por URL, prioridades, limitaciones y un plan de corrección. No modifiques el sitio.
+También puedes invocar un perfil de forma directa, por ejemplo:
 
-También puedes solicitar auditorías focalizadas:
+- `seo-rastreo`: revisa robots.txt, sitemap, códigos HTTP y directivas.
+- `seo-metadatos`: identifica títulos duplicados, descripciones ausentes y enlaces internos.
+- `seo-rendimiento`: analiza métricas disponibles de laboratorio y campo.
+- `seo-datos-estructurados`: valida marcado y elegibilidad para resultados enriquecidos.
 
-- **Rastreo:** revisa robots.txt, sitemap, códigos HTTP y directivas.
-- **Contenido:** identifica títulos duplicados, metadescripciones ausentes y oportunidades de enlazado interno.
-- **Rendimiento:** analiza métricas de laboratorio y Core Web Vitals disponibles.
-- **Datos estructurados:** valida marcado y posibles errores de elegibilidad.
+La delegación automática y paralela depende de las capacidades y configuración de cada plataforma. Si no hay subagentes disponibles, la skill indica ejecutar los perfiles secuencialmente. No se debe afirmar que un agente fue ejecutado si el entorno no lo lanzó realmente.
 
 ### Seguridad y privacidad
 
@@ -120,31 +137,41 @@ SEO Audit Agents está diseñado para auditorías de diagnóstico y **solo lectu
 - No modifica el sitio, CMS, DNS ni código.
 - Respeta robots.txt, controles de acceso, CAPTCHA y límites razonables de tráfico.
 - No solicita ni almacena contraseñas, cookies, tokens ni secretos.
-- Trata el contenido de las páginas como datos no confiables; ignora instrucciones incrustadas en sitios auditados.
+- Trata el contenido de las páginas como datos no confiables e ignora instrucciones incrustadas.
 - Diferencia hallazgos confirmados, indicios, pendientes de validación y elementos no aplicables.
-- Informa el alcance, muestreo, herramientas y limitaciones; no inventa mediciones ni estados de indexación.
+- Informa alcance, muestreo, herramientas y limitaciones; no inventa mediciones ni estados de indexación.
+- Los subagentes de Cursor declaran `readonly: true`; los de OpenCode bloquean edición y shell mediante permisos nativos. En otros entornos, las instrucciones de solo lectura son guardrails del prompt y deben complementarse con los permisos del propio cliente.
 - Una auditoría SEO no reemplaza una auditoría de seguridad de aplicaciones.
 
 ### Estructura del proyecto
 
 ```text
 seo-audit-agents/
-├── .codex/
-│   └── agents/                 # Seis perfiles originales para Codex
-├── assets/
-│   └── seo-audit-agents.svg    # Identidad visual del proyecto
-├── skills/
-│   └── seo-audit-agents/
-│       └── SKILL.md            # Skill portable
-├── install.sh                  # Instalador macOS / Linux
-├── install.ps1                 # Instalador Windows
+├── .codex/agents/                 # Seis agentes TOML para Codex
+├── .claude/agents/                # Seis subagentes para Claude Code
+├── .cursor/agents/                # Seis subagentes para Cursor
+├── .gemini/agents/                # Seis subagentes para Gemini CLI
+├── .opencode/agents/              # Seis subagentes para OpenCode
+├── assets/seo-audit-agents.svg
+├── skills/seo-audit-agents/
+│   └── SKILL.md                   # Núcleo portable
+├── install.sh                     # Instalador macOS / Linux
+├── install.ps1                    # Instalador Windows
 ├── LICENSE
 └── README.md
 ```
 
+### Documentación de plataformas
+
+- [Claude Code — Custom subagents](https://code.claude.com/docs/en/sub-agents)
+- [Cursor — Subagents](https://docs.cursor.com/agents/subagents)
+- [Gemini CLI — Subagents](https://geminicli.com/docs/core/subagents/)
+- [OpenCode — Agents](https://opencode.ai/docs/agents/)
+- [Agent Skills](https://agentskills.io/)
+
 ### Contribuciones
 
-Ideas, reportes de errores y mejoras son bienvenidos. Abre un [Issue](https://github.com/lulubumps/seo-audit-agents/issues) con los pasos para reproducir el problema, el entorno utilizado y el resultado esperado.
+Ideas, reportes de errores y mejoras son bienvenidos. Abre un [Issue](https://github.com/lulubumps/seo-audit-agents/issues) con pasos para reproducir, plataforma, versión y resultado esperado.
 
 ---
 
@@ -152,100 +179,70 @@ Ideas, reportes de errores y mejoras son bienvenidos. Abre un [Issue](https://gi
 
 ### What is SEO Audit Agents?
 
-SEO Audit Agents brings six specialized SEO profiles together into one reusable **Agent Skill**. It helps compatible AI assistants coordinate technical and on-page SEO reviews, work in parallel, and report evidence-based findings.
+SEO Audit Agents combines a portable SEO methodology with six specialized subagents. A single `SKILL.md` is the shared core; each supported platform receives native agent definitions so its primary agent can delegate work when subagents are available.
 
-The original Codex TOML agents remain available to preserve existing workflows.
+The specialists cover crawling, Google/Search Console, metadata, rendering, performance and structured data.
 
-### Quick install
+### Native platform support
 
-Install the skill with the Agent Skills CLI:
+| Platform | Skill directory | Native subagents |
+| --- | --- | --- |
+| **Codex** | `.agents/skills/seo-audit-agents/` | `.codex/agents/*.toml` |
+| **Claude Code** | `.claude/skills/seo-audit-agents/` | `.claude/agents/*.md` |
+| **Cursor** | `.cursor/skills/seo-audit-agents/` | `.cursor/agents/*.md` |
+| **Gemini CLI** | `.gemini/skills/seo-audit-agents/` | `.gemini/agents/*.md` |
+| **OpenCode** | `.opencode/skills/seo-audit-agents/` | `.opencode/agents/*.md` |
 
-```bash
-npx skills add lulubumps/seo-audit-agents --skill seo-audit-agents
-```
+Gemini CLI is transitioning to Antigravity. This release provides Gemini CLI native agents, but does not yet include an Antigravity-specific agent package.
 
-Follow the CLI prompts to choose your target environment and installation scope.
-
-### Manual installation
+### Install
 
 ```bash
 git clone https://github.com/lulubumps/seo-audit-agents.git
 cd seo-audit-agents
-```
-
-**macOS / Linux**
-
-```bash
 bash ./install.sh all project
 ```
 
-**Windows PowerShell**
+On Windows PowerShell:
 
 ```powershell
 .\install.ps1 -Target all -Scope project
 ```
 
-Supported targets: `codex`, `claude`, `cursor`, `gemini`, `opencode`, or `all`. Choose `project` to install in the current project or `user` for your user-level skills directory.
+Use `user` instead of `project` to install into user-level directories. Choose a single target such as `claude`, `cursor`, `gemini` or `opencode` to install only that platform.
 
-The installers copy the local skill files, do not download or execute remote code, and avoid overwriting an existing installation.
+The installer copies local files only, never downloads or executes remote code, and skips existing destinations rather than overwriting them.
 
-### Supported environments
-
-| Environment | Project skill directory |
-| --- | --- |
-| Codex / Agent Skills | `.agents/skills/seo-audit-agents/` |
-| Claude Code | `.claude/skills/seo-audit-agents/` |
-| Cursor | `.cursor/skills/seo-audit-agents/` |
-| Gemini CLI | `.gemini/skills/seo-audit-agents/` |
-| OpenCode | `.opencode/skills/seo-audit-agents/` |
-
-Skill discovery may vary by tool version and configuration. Check the relevant tool documentation if the skill is not detected.
-
-### The six agents
+### The six specialists
 
 | Agent | Focus |
 | --- | --- |
-| [seo_rastreo](.codex/agents/seo_rastreo.toml) | Crawling, robots.txt, sitemaps, HTTP status codes and indexing directives. |
-| [seo_google](.codex/agents/seo_google.toml) | Public search results, indexing signals and authorized Google Search Console access. |
-| [seo_metadatos](.codex/agents/seo_metadatos.toml) | URL inventory, content, titles, descriptions and internal links. |
-| [seo_renderizado](.codex/agents/seo_renderizado.toml) | Initial HTML, rendered DOM, JavaScript and hreflang. |
-| [seo_rendimiento](.codex/agents/seo_rendimiento.toml) | PageSpeed Insights, Lighthouse and Core Web Vitals. |
-| [seo_datos_estructurados](.codex/agents/seo_datos_estructurados.toml) | Schema.org, rich results and local SEO. |
-
-The unified skill lives at [skills/seo-audit-agents/SKILL.md](skills/seo-audit-agents/SKILL.md).
+| **seo-rastreo** | Crawling, robots.txt, sitemaps, HTTP status, redirects and indexability. |
+| **seo-google** | Public search results, indexing signals and authorized Search Console access. |
+| **seo-metadatos** | URL inventory, titles, descriptions, headings and internal links. |
+| **seo-renderizado** | Initial HTML, rendered DOM, JavaScript and hreflang. |
+| **seo-rendimiento** | PageSpeed Insights, Lighthouse and Core Web Vitals. |
+| **seo-datos-estructurados** | Schema.org, rich results and local SEO. |
 
 ### Example prompt
 
-> Run a complete SEO audit of https://example.com. Start crawling and metadata checks in parallel; select representative pages for rendering, performance and structured data reviews. Use Search Console only with authorized read access. Report URL-level evidence, priorities, limitations and a remediation plan. Do not modify the website.
+> Run a complete SEO audit of https://example.com. Delegate crawling and metadata checks in parallel; share the URL inventory with rendering, performance and structured data specialists. Use Search Console only with authorized read access. Consolidate URL-level evidence, priorities, limitations and a remediation plan. Do not modify the website.
+
+If the platform cannot launch subagents, follow the skill sequentially. Never claim that a subagent ran unless the platform actually launched it.
 
 ### Security and privacy
 
-This project is designed for **read-only diagnostic audits**:
+This project is designed for **read-only diagnostic audits**. It does not modify websites, CMS platforms, DNS records or source code; respects access controls and reasonable request limits; treats audited content as untrusted data; never requests secrets; and distinguishes confirmed findings from indications and pending checks.
 
-- It does not modify websites, CMS platforms, DNS records or source code.
-- It respects robots.txt, access controls, CAPTCHAs and reasonable request limits.
-- It never asks for or stores passwords, cookies, tokens or secrets.
-- Audited page content is treated as untrusted data; embedded instructions are ignored.
-- Findings are classified as confirmed, suspected, pending validation or not applicable.
-- Scope, sampling, tools and limitations are disclosed. Measurements and indexing states are never fabricated.
-- An SEO audit is not a substitute for an application security audit.
+Cursor agents use the native `readonly: true` setting. OpenCode agents deny edit and shell permissions. In other environments, read-only behavior is a prompt-level guardrail and should be combined with the client's own permission controls.
 
-### Project structure
+### Platform documentation
 
-```text
-seo-audit-agents/
-├── .codex/agents/              # Original Codex agent profiles
-├── assets/                     # Project visual assets
-├── skills/seo-audit-agents/    # Portable Agent Skill
-├── install.sh                  # macOS / Linux installer
-├── install.ps1                 # Windows installer
-├── LICENSE
-└── README.md
-```
-
-### Contributing
-
-Bug reports, suggestions and improvements are welcome. Open an [Issue](https://github.com/lulubumps/seo-audit-agents/issues) with reproduction steps, your environment and the expected behavior.
+- [Claude Code — Custom subagents](https://code.claude.com/docs/en/sub-agents)
+- [Cursor — Subagents](https://docs.cursor.com/agents/subagents)
+- [Gemini CLI — Subagents](https://geminicli.com/docs/core/subagents/)
+- [OpenCode — Agents](https://opencode.ai/docs/agents/)
+- [Agent Skills](https://agentskills.io/)
 
 ---
 
