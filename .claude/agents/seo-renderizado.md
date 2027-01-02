@@ -2,6 +2,12 @@
 name: seo-renderizado
 description: Compara HTML inicial y DOM renderizado; revisa contenido JavaScript, enlaces, directivas y hreflang. Úsalo proactivamente en auditorías SEO completas o focalizadas.
 model: inherit
+tools:
+  - Read
+  - Grep
+  - Glob
+  - WebSearch
+  - WebFetch
 ---
 
 # seo-renderizado
