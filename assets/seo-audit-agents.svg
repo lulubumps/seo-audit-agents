@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">SEO Audit Agents</title>
+  <desc id="desc">A search lens framing an upward analytics path with connected audit points.</desc>
+  <defs>
+    <linearGradient id="lens" x1="120" y1="90" x2="370" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#55C7FF"/>
+      <stop offset="1" stop-color="#6D63FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="#101827"/>
+  <circle cx="224" cy="218" r="126" fill="none" stroke="url(#lens)" stroke-width="30"/>
+  <path d="M316 310 408 402" fill="none" stroke="#F4F7FB" stroke-width="34" stroke-linecap="round"/>
+  <path d="m145 259 51-51 39 29 71-79" fill="none" stroke="#F4F7FB" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="145" cy="259" r="12" fill="#FFB84D"/>
+  <circle cx="196" cy="208" r="12" fill="#FF6B6B"/>
+  <circle cx="235" cy="237" r="12" fill="#55D6A5"/>
+  <circle cx="306" cy="158" r="12" fill="#55C7FF"/>
+  <path d="M306 158h-25m25 0v25" fill="none" stroke="#55C7FF" stroke-width="9" stroke-linecap="round"/>
+</svg>
