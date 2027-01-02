@@ -8,18 +8,44 @@ $RepoRoot=$PSScriptRoot
 $Source=Join-Path $RepoRoot "skills/seo-audit-agents"
 if (-not (Test-Path (Join-Path $Source "SKILL.md"))) { throw "No se encontró SKILL.md" }
 $Base=if ($Scope -eq "user") { $HOME } else { (Resolve-Path $ProjectRoot).Path }
-$Map=@{
+
+$SkillMap=@{
  codex=".agents/skills/seo-audit-agents"
  claude=".claude/skills/seo-audit-agents"
  cursor=".cursor/skills/seo-audit-agents"
  gemini=".gemini/skills/seo-audit-agents"
  opencode=".opencode/skills/seo-audit-agents"
 }
+$AgentMap=@{
+ codex=".codex/agents"
+ claude=".claude/agents"
+ cursor=".cursor/agents"
+ gemini=".gemini/agents"
+ opencode=if ($Scope -eq "user") { ".config/opencode/agents" } else { ".opencode/agents" }
+}
 $Names=if ($Target -eq "all") { @("codex","claude","cursor","gemini","opencode") } else { @($Target) }
+
 foreach ($Name in $Names) {
- $Destination=Join-Path $Base $Map[$Name]
- if (Test-Path $Destination) { Write-Warning "Ya existe, no se sobrescribe: $Destination"; continue }
- New-Item -ItemType Directory -Force -Path (Split-Path -Parent $Destination) | Out-Null
- Copy-Item -Recurse $Source $Destination
- Write-Host "Instalada: $Destination"
+ $SkillDestination=Join-Path $Base $SkillMap[$Name]
+ if (Test-Path $SkillDestination) {
+  Write-Warning "Skill existente, no se sobrescribe: $SkillDestination"
+ } else {
+  New-Item -ItemType Directory -Force -Path (Split-Path -Parent $SkillDestination) | Out-Null
+  Copy-Item -Recurse $Source $SkillDestination
+  Write-Host "Skill instalada: $SkillDestination"
+ }
+
+ $AgentSource=Join-Path $RepoRoot $AgentMap[$Name]
+ $AgentDestination=Join-Path $Base $AgentMap[$Name]
+ if (-not (Test-Path $AgentSource)) { throw "No existe el origen de agentes: $AgentSource" }
+ New-Item -ItemType Directory -Force -Path $AgentDestination | Out-Null
+ Get-ChildItem -File $AgentSource | ForEach-Object {
+  $DestinationFile=Join-Path $AgentDestination $_.Name
+  if (Test-Path $DestinationFile) {
+   Write-Warning "Agente existente, no se sobrescribe: $DestinationFile"
+  } else {
+   Copy-Item $_.FullName $DestinationFile
+   Write-Host "Agente $Name instalado: $DestinationFile"
+  }
+ }
 }
