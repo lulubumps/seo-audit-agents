@@ -2,6 +2,12 @@
 name: seo-metadatos
 description: Analiza inventario de URLs, contenido, títulos, descripciones, encabezados, canónicas y enlaces internos. Úsalo proactivamente en auditorías SEO completas o focalizadas.
 model: inherit
+tools:
+  - Read
+  - Grep
+  - Glob
+  - WebSearch
+  - WebFetch
 ---
 
 # seo-metadatos
