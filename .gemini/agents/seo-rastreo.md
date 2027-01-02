@@ -2,6 +2,14 @@
 name: seo-rastreo
 description: Audita rastreo, robots.txt, sitemaps, estados HTTP, redirecciones y directivas de indexación. Úsalo proactivamente en auditorías SEO completas o focalizadas.
 kind: local
+tools:
+  - read_file
+  - read_many_files
+  - list_directory
+  - glob
+  - grep_search
+  - google_web_search
+  - web_fetch
 ---
 
 # seo-rastreo
