@@ -2,6 +2,12 @@
 name: seo-rendimiento
 description: Evalúa PageSpeed Insights, Lighthouse y Core Web Vitals para páginas representativas. Úsalo proactivamente en auditorías SEO completas o focalizadas.
 model: inherit
+tools:
+  - Read
+  - Grep
+  - Glob
+  - WebSearch
+  - WebFetch
 ---
 
 # seo-rendimiento
