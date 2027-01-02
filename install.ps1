@@ -8,6 +8,8 @@ $RepoRoot=$PSScriptRoot
 $Source=Join-Path $RepoRoot "skills/seo-audit-agents"
 if (-not (Test-Path (Join-Path $Source "SKILL.md"))) { throw "No se encontró SKILL.md" }
 $Base=if ($Scope -eq "user") { $HOME } else { (Resolve-Path $ProjectRoot).Path }
+$OpenCodeAgentPath=if ($Scope -eq "user") { ".config/opencode/agents" } else { ".opencode/agents" }
+$AntigravityAgentPath=if ($Scope -eq "user") { ".gemini/config/agents" } else { ".agents/agents" }
 
 $SkillMap=@{
  codex=".agents/skills/seo-audit-agents"
@@ -22,8 +24,8 @@ $AgentMap=@{
  claude=".claude/agents"
  cursor=".cursor/agents"
  gemini=".gemini/agents"
- opencode=$(if ($Scope -eq "user") { ".config/opencode/agents" } else { ".opencode/agents" })
- antigravity=$(if ($Scope -eq "user") { ".gemini/config/agents" } else { ".agents/agents" })
+ opencode=$OpenCodeAgentPath
+ antigravity=$AntigravityAgentPath
 }
 $Names=if ($Target -eq "all") { @("codex","antigravity","claude","cursor","gemini","opencode") } else { @($Target) }
 
