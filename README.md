@@ -39,13 +39,12 @@ Los perfiles cubren rastreo, Google/Search Console, metadatos, renderizado, rend
 | --- | --- | --- |
 | **Codex** | `.agents/skills/seo-audit-agents/` | `.codex/agents/*.toml` |
 | **Antigravity** | `.agents/skills/seo-audit-agents/` | `.agents/agents/*.md` |
-| **Antigravity** | `.agents/skills/seo-audit-agents/` | `.agents/agents/*.md` |
 | **Claude Code** | `.claude/skills/seo-audit-agents/` | `.claude/agents/*.md` |
 | **Cursor** | `.cursor/skills/seo-audit-agents/` | `.cursor/agents/*.md` |
 | **Gemini CLI** | `.gemini/skills/seo-audit-agents/` | `.gemini/agents/*.md` |
 | **OpenCode** | `.opencode/skills/seo-audit-agents/` | `.opencode/agents/*.md` |
 
-**Nota sobre Gemini:** el proyecto incluye el formato nativo de subagentes de Gemini CLI. Antigravity cuenta con su propio paquete nativo de subagentes en `.agents/agents/`. Gemini CLI conserva su adaptador independiente para instalaciones que sigan utilizándolo.
+**Nota sobre Google:** Gemini CLI y Antigravity cuentan con adaptadores nativos independientes. Antigravity utiliza `.agents/skills/` para la skill y `.agents/agents/` para los subagentes.
 
 ### Instalación rápida
 
@@ -193,12 +192,13 @@ The specialists cover crawling, Google/Search Console, metadata, rendering, perf
 | Platform | Skill directory | Native subagents |
 | --- | --- | --- |
 | **Codex** | `.agents/skills/seo-audit-agents/` | `.codex/agents/*.toml` |
+| **Antigravity** | `.agents/skills/seo-audit-agents/` | `.agents/agents/*.md` |
 | **Claude Code** | `.claude/skills/seo-audit-agents/` | `.claude/agents/*.md` |
 | **Cursor** | `.cursor/skills/seo-audit-agents/` | `.cursor/agents/*.md` |
 | **Gemini CLI** | `.gemini/skills/seo-audit-agents/` | `.gemini/agents/*.md` |
 | **OpenCode** | `.opencode/skills/seo-audit-agents/` | `.opencode/agents/*.md` |
 
-Gemini CLI is transitioning to Antigravity. This release provides both Gemini CLI native agents and a dedicated Antigravity package.
+Gemini CLI and Antigravity have separate native agent adapters. Antigravity uses the shared Agent Skills location and its own `.agents/agents/` definitions.
 
 ### Install
 
@@ -214,7 +214,7 @@ On Windows PowerShell:
 .\install.ps1 -Target all -Scope project
 ```
 
-Use `user` instead of `project` to install into user-level directories. Choose a single target such as `claude`, `cursor`, `gemini` or `opencode` to install only that platform.
+Use `user` instead of `project` to install into user-level directories. Choose a single target such as `antigravity`, `claude`, `cursor`, `gemini` or `opencode` to install only that platform.
 
 The installer copies local files only, never downloads or executes remote code, and skips existing destinations rather than overwriting them.
 
