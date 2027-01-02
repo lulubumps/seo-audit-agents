@@ -10,7 +10,7 @@ if [[ "$SCOPE" == "user" ]]; then BASE="$HOME"; elif [[ "$SCOPE" == "project" ]]
 install_one() {
   local dest="$1"
   mkdir -p "$(dirname "$dest")"
-  if [[ -e "$dest" ]]; then echo "Ya existe, no se sobrescribe: $dest" >&2; return 1; fi
+  if [[ -e "$dest" ]]; then echo "Ya existe, no se sobrescribe: $dest" >&2; return 0; fi
   cp -R "$SOURCE" "$dest"
   echo "Instalada: $dest"
 }
