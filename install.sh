@@ -47,6 +47,14 @@ install_target() {
       install_skill "$BASE/.agents/skills/seo-audit-agents"
       install_agents codex ".codex/agents" ".codex/agents"
       ;;
+    antigravity)
+      install_skill "$BASE/.agents/skills/seo-audit-agents"
+      if [[ "$SCOPE" == "user" ]]; then
+        install_agents Antigravity ".agents/agents" ".gemini/config/agents"
+      else
+        install_agents Antigravity ".agents/agents" ".agents/agents"
+      fi
+      ;;
     claude)
       install_skill "$BASE/.claude/skills/seo-audit-agents"
       install_agents Claude ".claude/agents" ".claude/agents"
@@ -74,10 +82,10 @@ install_target() {
 case "$TARGET" in
   codex|claude|cursor|gemini|opencode) install_target "$TARGET" ;;
   all)
-    for target in codex claude cursor gemini opencode; do install_target "$target"; done
+    for target in codex antigravity claude cursor gemini opencode; do install_target "$target"; done
     ;;
   *)
-    echo "Uso: ./install.sh [codex|claude|cursor|gemini|opencode|all] [project|user] [project-root]" >&2
+    echo "Uso: ./install.sh [codex|antigravity|claude|cursor|gemini|opencode|all] [project|user] [project-root]" >&2
     exit 2
     ;;
 esac
