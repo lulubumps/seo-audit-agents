@@ -4,7 +4,7 @@ param(
  [string]$ProjectRoot=(Get-Location).Path
 )
 $ErrorActionPreference="Stop"
-$RepoRoot=Split-Path -Parent $PSScriptRoot
+$RepoRoot=$PSScriptRoot
 $Source=Join-Path $RepoRoot "skills/seo-audit-agents"
 if (-not (Test-Path (Join-Path $Source "SKILL.md"))) { throw "No se encontró SKILL.md" }
 $Base=if ($Scope -eq "user") { $HOME } else { (Resolve-Path $ProjectRoot).Path }
